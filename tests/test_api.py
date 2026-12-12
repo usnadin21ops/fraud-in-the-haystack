@@ -1,5 +1,6 @@
 import numpy as np
 from fastapi.testclient import TestClient
+
 from src.api import app
 from src.stage4_drift import calculate_psi, simulate_concept_and_data_drift
 
@@ -27,7 +28,7 @@ def test_predict_wrong_feature_length():
 
 
 def test_predict_nan_rejected():
-    bad = [0.1] * 29 + [float("nan")]
+    bad = [0.1] * 29 + ["NaN"]
     res = client.post("/predict", json={"features": bad})
     assert res.status_code == 422
 

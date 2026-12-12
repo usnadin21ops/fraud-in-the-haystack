@@ -1,16 +1,17 @@
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import RobustScaler
+import umap
+from sklearn.cluster import DBSCAN, KMeans
 from sklearn.decomposition import PCA
-from sklearn.cluster import KMeans, DBSCAN
 from sklearn.ensemble import IsolationForest
 from sklearn.metrics import (
-    silhouette_score,
-    calinski_harabasz_score,
     adjusted_rand_score,
     average_precision_score,
+    calinski_harabasz_score,
+    silhouette_score,
 )
-import umap
+from sklearn.preprocessing import RobustScaler
+
 from src.config import SEEDS, set_seed
 
 
